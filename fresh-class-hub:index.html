@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Fresh Class of ASA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Work+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --board-green: #16332a;
+    --board-green-dark: #0d211b;
+    --brick-black: #0b0b0c;
+    --lime-1: #d7f24a;
+    --lime-2: #4ad66d;
+    --pink: #ff4fa3;
+    --cyan: #2fd7f2;
+    --gold: #e8c25c;
+    --fire-1: #ff5f6d;
+    --fire-2: #ffc93c;
+    --chalk: #eef2ea;
+    --paper: #f4ecd8;
+    --shadow-hard: #0a0a0a;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--brick-black);
+    color:var(--chalk);
+    font-family:'Work Sans', sans-serif;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 26px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 58px);
+  }
+
+  .display{ font-family:'Luckiest Guy', cursive; letter-spacing:0.5px; }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+
+  nav{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:center; gap:4px;
+    background:var(--brick-black);
+    border-bottom:3px solid var(--gold);
+    padding:10px 12px;
+    flex-wrap:wrap;
+  }
+  nav a{
+    color:var(--paper);
+    text-decoration:none;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    padding:9px 14px;
+    border-radius:999px;
+    transition:all 0.15s ease;
+    white-space:nowrap;
+  }
+  nav a:hover{ background:var(--lime-2); color:#0a0a0a; }
+  nav a.sub{
+    font-size:11px;
+    padding:7px 12px;
+    opacity:0.65;
+    text-transform:none;
+    letter-spacing:0.02em;
+  }
+  nav a.sub:hover{ opacity:1; }
+  .nav-divider{
+    width:1px; height:20px; background:rgba(255,255,255,0.15); margin:0 4px;
+  }
+
+  .hero{
+    position:relative;
+    padding:64px 20px 56px;
+    text-align:center;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255,95,109,0.15), transparent 60%),
+      var(--brick-black);
+    border-bottom:4px solid var(--gold);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0 2px, transparent 2px 10px);
+    pointer-events:none;
+  }
+  .eyebrow{
+    display:inline-block;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.25em;
+    color:var(--gold);
+    border:1px solid var(--gold);
+    padding:6px 14px;
+    border-radius:999px;
+    margin-bottom:22px;
+    text-transform:uppercase;
+  }
+  .hero h1{
+    margin:0;
+    font-size:clamp(46px, 9vw, 108px);
+    line-height:0.95;
+    background:linear-gradient(180deg, var(--fire-1), var(--fire-2));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    text-shadow: 4px 4px 0 var(--shadow-hard);
+    -webkit-text-stroke:2px var(--shadow-hard);
+  }
+  .hero h1 .of{
+    display:block;
+    font-size:0.5em;
+    color:var(--cyan);
+    -webkit-text-fill-color:var(--cyan);
+    text-shadow:2px 2px 0 var(--shadow-hard);
+    -webkit-text-stroke:1.5px var(--shadow-hard);
+  }
+  .hero p.sub{
+    max-width:600px;
+    margin:22px auto 0;
+    font-size:17px;
+    color:var(--paper);
+    opacity:0.85;
+    line-height:1.6;
+  }
+  .badge-row{
+    display:flex; justify-content:center; gap:14px; margin-top:32px; flex-wrap:wrap;
+  }
+  .badge{
+    background:var(--board-green);
+    border:2px solid var(--gold);
+    border-radius:12px;
+    padding:10px 18px;
+    font-size:13px;
+    font-weight:700;
+    color:var(--paper);
+  }
+
+  section{ padding:60px 20px; max-width:1080px; margin:0 auto; }
+  .section-head{ text-align:center; margin-bottom:40px; }
+  .section-tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--pink);
+    margin-bottom:10px;
+  }
+  .section-title{
+    font-size:clamp(28px, 4.5vw, 46px);
+    margin:0;
+    color:var(--chalk);
+  }
+  .section-title span{ color:var(--lime-1); }
+  .section-desc{
+    max-width:620px; margin:14px auto 0;
+    color:var(--paper); opacity:0.75; line-height:1.6; font-size:15.5px;
+  }
+
+  .grade-divider{
+    max-width:1080px; margin:10px auto 0; padding:0 20px;
+    display:flex; align-items:center; gap:16px;
+  }
+  .grade-divider .line{ flex:1; height:2px; background:linear-gradient(90deg, transparent, var(--gold), transparent); }
+  .grade-divider .label{
+    font-family:'Luckiest Guy', cursive; color:var(--gold); font-size:14px; letter-spacing:0.15em; text-transform:uppercase;
+  }
+
+  .board{
+    background:var(--board-green);
+    border:10px solid #6b4a30;
+    border-radius:6px;
+    box-shadow:0 14px 0 -6px rgba(0,0,0,0.5), inset 0 0 60px rgba(0,0,0,0.35);
+    padding:30px 26px;
+    position:relative;
+    max-width:760px;
+    margin:0 auto;
+  }
+  .board::before{
+    content:"";
+    position:absolute; inset:10px;
+    background-image:radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size:5px 5px;
+    pointer-events:none;
+    border-radius:4px;
+  }
+  .board .grade-num{
+    font-family:'Luckiest Guy', cursive;
+    font-size:64px;
+    line-height:1;
+    color:var(--paper);
+    opacity:0.9;
+    -webkit-text-stroke:1.5px rgba(0,0,0,0.4);
+  }
+  .board h3{
+    font-family:'Luckiest Guy', cursive;
+    font-size:28px;
+    margin:4px 0 14px;
+    color:var(--lime-1);
+  }
+  .board ul{ margin:0; padding-left:20px; color:var(--paper); opacity:0.9; line-height:1.75; font-size:14.5px;}
+
+  .subpage-links{
+    display:flex; justify-content:center; gap:12px; margin-top:26px; flex-wrap:wrap;
+  }
+  .subpage-links a{
+    text-decoration:none;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--brick-black);
+    background:var(--gold);
+    padding:9px 18px;
+    border-radius:8px;
+  }
+
+  .schedule{
+    background:#101010;
+    border:2px solid var(--gold);
+    border-radius:16px;
+    overflow:hidden;
+  }
+  .schedule-row{
+    display:grid; grid-template-columns:130px 1fr;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .schedule-row:last-child{border-bottom:none;}
+  .schedule-time{
+    background:var(--board-green-dark);
+    padding:18px 16px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    color:var(--lime-1);
+    font-weight:700;
+    display:flex; align-items:center;
+  }
+  .schedule-body{ padding:18px 20px; }
+  .schedule-body strong{ color:var(--pink); font-size:15px; }
+  .schedule-body p{ margin:4px 0 0; color:var(--paper); opacity:0.8; font-size:13.5px; }
+
+  .stack-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:18px;
+  }
+  @media(max-width:760px){ .stack-grid{grid-template-columns:1fr 1fr;} }
+  @media(max-width:480px){ .stack-grid{grid-template-columns:1fr;} }
+  .book-card{
+    border-radius:10px;
+    padding:22px 18px;
+    color:#0a0a0a;
+    font-weight:700;
+    min-height:150px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    box-shadow:0 6px 0 rgba(0,0,0,0.35);
+    transition:transform 0.15s ease;
+  }
+  .book-card:hover{ transform:translateY(-4px); }
+  .book-card h4{ margin:0 0 8px; font-family:'Luckiest Guy', cursive; font-size:19px; letter-spacing:0.3px; }
+  .book-card p{ margin:0; font-size:12.5px; font-weight:600; opacity:0.85; }
+  .b1{ background:var(--lime-1); }
+  .b2{ background:#ff6f8f; }
+  .b3{ background:var(--cyan); }
+  .b4{ background:#c99bff; }
+  .b5{ background:#ffb454; }
+  .b6{ background:#7ee6c0; }
+
+  .info-grid{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  @media(max-width:720px){ .info-grid{grid-template-columns:1fr;} }
+  .info-card{
+    background:var(--paper);
+    color:#1a1a1a;
+    border-radius:12px;
+    padding:26px 24px;
+    position:relative;
+    box-shadow:0 8px 0 rgba(0,0,0,0.35);
+  }
+  .info-card::before{
+    content:"";
+    position:absolute; top:-9px; left:24px;
+    width:18px; height:18px; border-radius:50%;
+    background:var(--pink);
+    box-shadow:0 2px 4px rgba(0,0,0,0.4);
+  }
+  .info-card h4{
+    font-family:'Luckiest Guy', cursive;
+    font-size:19px;
+    margin:6px 0 12px;
+    color:var(--board-green-dark);
+  }
+  .info-card ul{ margin:0; padding-left:18px; line-height:1.8; font-size:14px; }
+  .info-card p{ margin:0; line-height:1.7; font-size:14px; }
+
+  .code-wall{
+    background:
+      linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+      repeating-linear-gradient(0deg, #1a1a1a 0 40px, #161616 40px 80px);
+    border-radius:16px;
+    padding:36px 28px;
+    border:2px solid var(--pink);
+  }
+  .code-list{ list-style:none; margin:0; padding:0; display:grid; gap:16px; }
+  .code-list li{
+    display:flex; gap:16px; align-items:flex-start;
+    background:rgba(255,255,255,0.04);
+    border-left:4px solid var(--lime-2);
+    padding:14px 16px;
+    border-radius:8px;
+  }
+  .code-num{
+    font-family:'Luckiest Guy', cursive;
+    font-size:26px;
+    color:var(--gold);
+    min-width:36px;
+  }
+  .code-list strong{ color:var(--chalk); display:block; margin-bottom:3px; font-size:15px;}
+  .code-list span{ color:var(--paper); opacity:0.75; font-size:13.5px; line-height:1.5; }
+
+  footer{
+    text-align:center;
+    padding:36px 20px 48px;
+    color:var(--paper);
+    opacity:0.6;
+    font-size:12.5px;
+    font-family:'JetBrains Mono', monospace;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home">Home</a>
+  <span class="nav-divider"></span>
+  <a href="#sixth">6th Grade</a>
+  <a class="sub" href="#sixth-schedule">Schedule</a>
+  <a class="sub" href="#sixth-assignments">Assignments</a>
+  <a class="sub" href="#sixth-information">Information</a>
+  <span class="nav-divider"></span>
+  <a href="#seventh">7th Grade</a>
+  <a class="sub" href="#seventh-schedule">Schedule</a>
+  <a class="sub" href="#seventh-assignments">Assignments</a>
+  <a class="sub" href="#seventh-information">Information</a>
+  <span class="nav-divider"></span>
+  <a href="#rules">Crew Code</a>
+</nav>
+
+<header class="hero" id="home">
+  <span class="eyebrow">Mr. Dove's Solutionists · Atlanta SMART Academy</span>
+  <h1 class="display">
+    The Fresh Class<span class="of">of ASA</span>
+  </h1>
+  <p class="sub">Where every reader's a critical thinker, every writer's got something to say, and every voice in this room is powerful enough to run a room. Welcome home.</p>
+  <div class="badge-row">
+    <div class="badge">🎤 Socratic Seminars Weekly</div>
+    <div class="badge">✍️ Writing Is Thinking</div>
+    <div class="badge">📚 6th & 7th Grade ELA</div>
+  </div>
+</header>
+
+<div class="grade-divider"><div class="line"></div><div class="label">6th Grade Hub</div><div class="line"></div></div>
+
+<section id="sixth">
+  <div class="board">
+    <div class="grade-num">6</div>
+    <h3>6th Grade Rookies</h3>
+    <ul>
+      <li>Building your annotation & close reading game</li>
+      <li>Literature circles — you run the discussion</li>
+      <li>Quick writes every week to warm up the pen</li>
+      <li>Learning to back up every claim with real evidence</li>
+    </ul>
+  </div>
+  <div class="subpage-links">
+    <a href="#sixth-schedule">📅 Schedule</a>
+    <a href="#sixth-assignments">📖 Assignments</a>
+    <a href="#sixth-information">📌 Information</a>
+  </div>
+</section>
+
+<section id="sixth-schedule">
+  <div class="section-head">
+    <div class="section-tag">6th Grade · Weekly Rotation</div>
+    <h1 class="section-title">The <span>Schedule</span></h1>
+  </div>
+  <div class="schedule">
+    <div class="schedule-row"><div class="schedule-time mono">MONDAY</div><div class="schedule-body"><strong>Mini-Lesson + Model</strong><p>New skill dropped. Watch it, break it down, take notes.</p></div></div>
+    <div class="schedule-row"><div class="schedule-time mono">TUESDAY</div><div class="schedule-body"><strong>Guided Practice</strong><p>We work it together before you're on your own.</p></div></div>
+    <div class="schedule-row"><div class="schedule-time mono">WEDNESDAY</div><div class="schedule-body"><strong>Discussion Circle</strong><p>Literature circle day. Bring your annotated text and your voice.</p></div></div>
+    <div class="schedule-row"><div class="schedule-time mono">THURSDAY</div><div class="schedule-body"><strong>Collaborative + Independent Work</strong><p>Small groups, then solo application. Show what you know.</p></div></div>
+    <div class="schedule-row"><div class="schedule-time mono">FRIDAY</div><div class="schedule-body"><strong>Reflection + Wrap</strong><p>What clicked, what didn't, what's next. Exit tickets due.</p></div></div>
+  </div>
+</section>
+
+<section id="sixth-assignments">
+  <div class="section-head">
+    <div class="section-tag">6th Grade · Grab What You Need</div>
+    <h1 class="section-title"><span>Assignments</span> & Resources</h1>
+  </div>
+  <div class="stack-grid">
+    <div class="book-card b1"><h4>This Week's Work</h4><p>Current assignments & due dates</p></div>
+    <div class="book-card b2"><h4>Reading Log</h4><p>Track what you're reading & annotating</p></div>
+    <div class="book-card b3"><h4>Writing Portfolio</h4><p>Drafts, revisions, published pieces</p></div>
+    <div class="book-card b4"><h4>Vocabulary Vault</h4><p>Word banks & academic language</p></div>
+    <div class="book-card b5"><h4>Study Guides</h4><p>Prep tools for quizzes & assessments</p></div>
+    <div class="book-card b6"><h4>Makeup Work</h4><p>Missed a day? Catch up here</p></div>
+  </div>
+</section>
+
+<section id="sixth-information">
+  <div class="section-head">
+    <div class="section-tag">6th Grade · Good to Know</div>
+    <h1 class="section-title"><span>Information</span></h1>
+  </div>
+  <div class="info-grid">
+    <div class="info-card">
+      <h4>Class Info</h4>
+      <p>Teacher: Mr. Dove<br>Room: [Room #]<br>Period(s): [Period #]<br>Email: [teacher email]</p>
+    </div>
+    <div class="info-card">
+      <h4>What You Need</h4>
+      <ul>
+        <li>Composition notebook</li>
+        <li>Pencils / pens</li>
+        <li>Independent reading book</li>
+        <li>Chromebook, charged</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="grade-divider"><div class="line"></div><div class="label">7th Grade Hub</div><div class="line"></div></div>
+
+<section id="seventh">
+  <div class="board">
+    <div class="grade-num">7</div>
+    <h3>7th Grade Veterans</h3>
+    <ul>
+      <li>Debate units — bring receipts, defend your take</li>
+      <li>Literary analysis with author's craft focus</li>
+      <li>Bigger projects: podcasts, mock trials, exhibits</li>
+      <li>Sharpening deeper, evaluative thinking</li>
+    </ul>
+  </div>
+  <div class="subpage-links">
+    <a href="#seventh-schedule">📅 Schedule</a>
+    <a href="#seventh-assignments">📖 Assignments</a>
+    <a href="#seventh-information">📌 Information</a>
+  </div>
+</section>
+
+<section id="seventh-schedule">
+  <div class="section-head">
+    <div class="section-tag">7th Grade · Weekly Rotation</div>
+    <h1 class="section-title">The <span>Schedule</span></h1>
+  </div>
+  <div class="schedule">
+    <div class="schedule-row"><div class="schedule-time mono">MONDAY</div><div class="schedule-body"><strong>Mini-Lesson + Model</strong><p>New skill dropped. Watch it, break it down, take notes.</p></div></div>
+    <div class="schedule-row"><div class="schedule-time mono">TUESDAY</div><div class="schedule-body"><strong>Guided Practice</strong><p>We work it together before you're on your own.</p></div></div>
+    <div class="schedule-row"><div class="schedule-time mono">WEDNESDAY</div><div class="schedule-body"><strong>Socratic Seminar</strong><p>Accountable talk day. Bring your annotated text and your voice.</p></div></div>
+    <div class="schedule-row"><div class="schedule-time mono">THURSDAY</div><div class="schedule-body"><strong>Collaborative + Independent Work</strong><p>Small groups, then solo application. Show what you know.</p></div></div>
+    <div class="schedule-row"><div class="schedule-time mono">FRIDAY</div><div class="schedule-body"><strong>Reflection + Wrap</strong><p>What clicked, what didn't, what's next. Exit tickets due.</p></div></div>
+  </div>
+</section>
+
+<section id="seventh-assignments">
+  <div class="section-head">
+    <div class="section-tag">7th Grade · Grab What You Need</div>
+    <h1 class="section-title"><span>Assignments</span> & Resources</h1>
+  </div>
+  <div class="stack-grid">
+    <div class="book-card b1"><h4>This Week's Work</h4><p>Current assignments & due dates</p></div>
+    <div class="book-card b2"><h4>Reading Log</h4><p>Track what you're reading & annotating</p></div>
+    <div class="book-card b3"><h4>Writing Portfolio</h4><p>Drafts, revisions, published pieces</p></div>
+    <div class="book-card b4"><h4>Vocabulary Vault</h4><p>Word banks & academic language</p></div>
+    <div class="book-card b5"><h4>Study Guides</h4><p>Prep tools for quizzes & assessments</p></div>
+    <div class="book-card b6"><h4>Makeup Work</h4><p>Missed a day? Catch up here</p></div>
+  </div>
+</section>
+
+<section id="seventh-information">
+  <div class="section-head">
+    <div class="section-tag">7th Grade · Good to Know</div>
+    <h1 class="section-title"><span>Information</span></h1>
+  </div>
+  <div class="info-grid">
+    <div class="info-card">
+      <h4>Class Info</h4>
+      <p>Teacher: Mr. Dove<br>Room: [Room #]<br>Period(s): [Period #]<br>Email: [teacher email]</p>
+    </div>
+    <div class="info-card">
+      <h4>What You Need</h4>
+      <ul>
+        <li>Composition notebook</li>
+        <li>Pencils / pens</li>
+        <li>Independent reading book</li>
+        <li>Chromebook, charged</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="section-head">
+    <div class="section-tag">Run It Right</div>
+    <h1 class="section-title">The <span>Crew Code</span></h1>
+    <p class="section-desc">Not rules to box you in — a code to keep the room one where everybody can think out loud.</p>
+  </div>
+  <div class="code-wall">
+    <ul class="code-list">
+      <li><div class="code-num">1</div><div><strong>Come Correct</strong><span>Be on time, be ready, bring your materials and your mind.</span></div></li>
+      <li><div class="code-num">2</div><div><strong>Respect the Mic</strong><span>One voice at a time. Listen like you want to be heard.</span></div></li>
+      <li><div class="code-num">3</div><div><strong>Back It Up</strong><span>Got a claim? Bring the evidence. We don't deal in "just because."</span></div></li>
+      <li><div class="code-num">4</div><div><strong>Own Your Work</strong><span>Effort first, revision always. Mistakes are just drafts.</span></div></li>
+      <li><div class="code-num">5</div><div><strong>Protect the Room</strong><span>No voice gets shut down here. Disagree with ideas, never with people.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<footer>MR. DOVE'S SOLUTIONISTS · ATLANTA SMART ACADEMY · THE FRESH CLASS OF ASA</footer>
+
+</body>
+</html>
